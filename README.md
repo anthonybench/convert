@@ -37,7 +37,7 @@ convert_output_archive_dir: null   # a dir → also save a dated copy of every o
 | --- | --- |
 | **Data** | `csv`, `parquet`, `json`, `pkl`, `xlsx` |
 | **Images** | `png`, `jpg`, `jpeg` |
-| **Documents** | `html`, `pdf`, `md` |
+| **Documents** | `html`, `pdf`, `md`, `txt`, `epub` |
 
 Any pair **within the same category** is valid (in either direction); cross-category conversions are rejected.
 
@@ -63,12 +63,17 @@ $ sleepyconvert photo.png photo.jpg
 Created /Users/dingus/pics/photo.jpg
 ```
 
-**Documents** — convert between markup and PDF:
+**Documents** — convert between markup, text, PDF and EPUB:
 
 ```console
 $ sleepyconvert notes.md notes.pdf
 Created /Users/dingus/docs/notes.pdf
+
+$ sleepyconvert notes.md notes.epub
+Created /Users/dingus/docs/notes.epub
 ```
+
+EPUB output is e-reader ready: chapters split at top-level headings, a table of contents, and local images embedded. See [EPUB conversions](docs/epub.md).
 
 With `convert_output_archive_dir` set, each conversion also writes a dated archive copy:
 
@@ -95,6 +100,17 @@ PyPI:   https://pypi.org/project/sleepyconvert/
 GitHub: https://github.com/anthonybench/convert
 ```
 
+## Library use
+
+The `sleepyconvert.api` module converts without touching `~/sleepyconfig`, archiving, or printing — suitable for services and containers:
+
+```python
+from sleepyconvert.api import canConvert, convertFile
+
+if canConvert("md", "epub"):
+    convertFile("notes.md", "notes.epub")  # raises ValueError / FileNotFoundError
+```
+
 ## Development
 
 ```sh
@@ -109,4 +125,6 @@ uv run pytest          # or ./tools/test.sh
 - [Project outline](docs/OUTLINE.md) — repository layout
 - [Test drive](docs/test_drive.md) — setup, testing, and CLI usage
 - [Adding a conversion](docs/new_command.md) — how to add a new format pair
+- [EPUB conversions](docs/epub.md) — how document formats convert to and from EPUB
+- [Library API](docs/api.md) — calling sleepyconvert from Python
 - [Publishing](docs/publish.md) — release to PyPI

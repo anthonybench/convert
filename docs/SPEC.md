@@ -18,7 +18,7 @@ Supported formats are grouped into three categories:
 
 - **data** — `csv`, `parquet`, `json`, `pkl`, `xlsx`
 - **img** — `png`, `jpg`/`jpeg`
-- **doc** — `html`, `pdf`, `md`
+- **doc** — `html`, `pdf`, `md`, `txt`, `epub`
 
 A conversion is valid only when both extensions belong to the same category. A request that crosses categories is rejected with an error and the help message:
 
@@ -27,6 +27,10 @@ sleepyconvert data.csv data.png   # error: data -> img is not a valid conversion
 ```
 
 Within a category, any two distinct extensions form a valid conversion.
+
+## Library API
+
+`sleepyconvert.api.convertFile(input, output)` applies the same rules without the CLI's side effects (no sleepy config, archive, or console output). See [api.md](api.md).
 
 ## Design Constraints
 

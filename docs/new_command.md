@@ -10,13 +10,13 @@ must belong to the same category; cross-category conversions are rejected.
 
 ## 1. Make sure both extensions are supported and in one category
 
-Categories and their extensions live in `loadAppConfig()` in `core/config.py`:
+Categories and their extensions live in `SUPPORTED_EXTENSIONS` in `core/config.py`:
 
 ```python
 supported_extensions = {
     "data": ("csv", "parquet", "json", "pkl", "xlsx"),
     "img": ("png", "jpg", "jpeg"),
-    "doc": ("html", "pdf", "md"),
+    "doc": ("html", "pdf", "md", "txt", "epub"),
 }
 ```
 
@@ -24,7 +24,9 @@ If you are introducing a brand-new extension, add it to the right category here.
 For a **data** extension, also add read/write branches in
 `utils/data_shared.py` (`readDataFrame` / `writeDataFrame`); the document and
 image categories have their own shared helpers (`doc_shared.py`,
-`image_shared.py`).
+`epub_shared.py`, `image_shared.py`). A new **doc** extension only needs a
+reader and writer branch in `readDocument` / `writeDocument` (`epub_shared.py`);
+its handlers can then delegate to `convertViaHtmlDocument`.
 
 ## 2. Implement the handler
 

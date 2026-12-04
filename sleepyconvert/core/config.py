@@ -8,6 +8,12 @@ import os
 
 from sleepyconvert.core.sleepy_params import loadSleepyParams, requireParam
 
+SUPPORTED_EXTENSIONS: dict[str, tuple[str, ...]] = {
+    "data": ("csv", "parquet", "json", "pkl", "xlsx"),
+    "img": ("png", "jpg", "jpeg"),
+    "doc": ("html", "pdf", "md", "txt", "epub"),
+}
+
 
 @dataclass(frozen=True)
 class AppConfig:
@@ -53,11 +59,7 @@ def loadAppConfig() -> AppConfig:
         The populated application configuration.
     """
 
-    supported_extensions = {
-        "data": ("csv", "parquet", "json", "pkl", "xlsx"),
-        "img": ("png", "jpg", "jpeg"),
-        "doc": ("html", "pdf", "md"),
-    }
+    supported_extensions = dict(SUPPORTED_EXTENSIONS)
     log_level = os.getenv("CONVERT_LOG_LEVEL", "INFO").upper()
 
     params = loadSleepyParams()
