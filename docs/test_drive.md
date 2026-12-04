@@ -63,7 +63,7 @@ sleepyconvert --help
 | --------- | --------------------------------------- |
 | Data      | `csv`, `json`, `parquet`, `pkl`, `xlsx` |
 | Images    | `png`, `jpg`, `jpeg`                    |
-| Documents | `html`, `md`, `pdf`                     |
+| Documents | `html`, `md`, `pdf`, `txt`, `epub`       |
 
 Any pair within the same category is valid; cross-category conversions are rejected.
 

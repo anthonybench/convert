@@ -5,6 +5,7 @@ convert/                         # repository root (PyPI package: sleepyconvert)
 ├── sleepyconvert/
 │   ├── __init__.py
 │   ├── main.py                  # Entrypoint: assembles the root app
+│   ├── api.py                   # Library API (no config/console side effects)
 │   ├── cli/
 │   │   ├── __init__.py
 │   │   └── command_logic.py     # Examines arguments and dispatches the conversion
@@ -16,6 +17,7 @@ convert/                         # repository root (PyPI package: sleepyconvert)
 │       ├── __init__.py          # Handler registry keyed by extension pair
 │       ├── data_shared.py       # Shared helpers for tabular formats
 │       ├── doc_shared.py        # Shared helpers for document formats
+│       ├── epub_shared.py       # Document hub (HtmlDocument), EPUB reader/writer
 │       ├── image_shared.py      # Shared helpers for raster image formats
 │       ├── csv_parquet.py       # One handler per pair, covering both directions
 │       └── ...                  # e.g. csv_json.py, html_md.py, png_jpg.py

@@ -4,13 +4,13 @@ build-backend = "poetry.core.masonry.api"
 
 [project]
 name = "sleepyconvert"
-version = "2.3.3"
+version = "2.4.0"
 description = "Convert data files, images, and documents between formats from a single terse CLI."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
-keywords = ["pandas", "data", "documents", "images", "converter", "cli"]
+keywords = ["pandas", "data", "documents", "epub", "images", "converter", "cli"]
 authors = [{ name = "Isaac Yep", email = "anthonybenchyep@gmail.com" }]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
